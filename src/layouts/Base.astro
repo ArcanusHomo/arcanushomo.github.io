@@ -35,7 +35,10 @@ const alternates = site.languages.map((l) => ({
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:image" content={new URL('/images/hero-vet.jpg', Astro.site).href} />
+    <meta property="og:image:alt" content="A veterinarian measuring intraocular pressure on a dog with a handheld rebound tonometer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A5C9E" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 

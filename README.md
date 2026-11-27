@@ -16,7 +16,7 @@ inquiry-only product site.
 | Styling | Tailwind CSS v4 via `@tailwindcss/vite` |
 | i18n | Astro routing configured — `en` at `/`, others reserved at `/de/ /fr/ /es/ /ja/` |
 | Fonts | system stack only (no Google Fonts — blocked in mainland China) |
-| Deploy | Cloudflare Pages |
+| Deploy | GitHub Pages via Actions (push → live in ~1 min) |
 
 ## Run
 
@@ -28,25 +28,35 @@ pnpm build      # → dist/
 
 ## Deploy
 
-```powershell
-$env:CLOUDFLARE_API_TOKEN  = "..."   # Account > Cloudflare Pages > Edit
-$env:CLOUDFLARE_ACCOUNT_ID = "..."
-pnpm deploy
-```
+Push to `main`. That is the whole process.
 
-`scripts/deploy.ps1` builds and uploads `dist/` with wrangler. The first run
-creates the Pages project if it does not exist.
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the site and
+publishes it to GitHub Pages. Typical end-to-end time is 40–70 seconds, and the
+URL never changes — no archives, no manual uploads.
 
-### First-time Cloudflare setup
+- Live: https://arcanushomo.github.io/
+- Repo: https://github.com/ArcanusHomo/arcanushomo.github.io
 
-1. Zone `phoand.com` is added to the account (done — NS pair
-   `veda.ns.cloudflare.com` / `clay.ns.cloudflare.com`).
-2. Registrar 22.cn still delegates to `ns1.22.cn` — the NS change must be made
-   there before Cloudflare serves the zone.
-3. After activation, point `phoand.com` and `www` at the Pages project
-   (CNAME to `<project>.pages.dev`, or a Pages custom domain).
-4. **Keep the MX records**: `mx01/mx02.mail.alibaba.com`. Switching NS does not
-   affect mail, but deleting those records will.
+### Custom domain (`phoand.com`)
+
+DNS lives in the client's Cloudflare account. Once these two records are in
+place, set the custom domain in the Pages settings and enable HTTPS:
+
+| Type | Name | Value | Proxy |
+|---|---|---|---|
+| CNAME | `@` | `arcanushomo.github.io` | DNS only |
+| CNAME | `www` | `arcanushomo.github.io` | DNS only |
+
+Cloudflare flattens the apex CNAME. Do **not** enable the orange cloud before
+GitHub has issued the certificate, or verification fails.
+
+The old UEEshop store stays reachable until these records change. Its MX
+records (`mx01/mx02.mail.alibaba.com`) must be preserved — mail must not break.
+
+### Optional: Cloudflare Pages instead
+
+`scripts/deploy.ps1` can publish the same `dist/` to Cloudflare Pages once an
+API token exists. Not required; GitHub Pages is the current production host.
 
 ## Design decisions
 
