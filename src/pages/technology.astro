@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const steps = [
+  {
+    n: '01',
+    title: 'A disposable probe touches the cornea',
+    body: 'The probe is tiny and light — a millimetre of plastic on a metal shaft. It makes brief contact with the corneal surface and is pushed back by the eye. No anesthetic drop is needed because there is nothing to numb against.',
+  },
+  {
+    n: '02',
+    title: 'The rebound is measured optically',
+    body: 'A coil drives the probe forward and a photosensor watches it come back. A soft eye absorbs more of the momentum, so the probe decelerates faster. The instrument times that deceleration.',
+  },
+  {
+    n: '03',
+    title: 'A pressure value appears in about a second',
+    body: 'Several readings are taken and averaged, and the result is shown as an intraocular pressure. Take it again as often as the case needs — there is no dye to wash out and no surface to re-anesthetise.',
+  },
+];
+
+const reasons = [
+  {
+    title: 'No topical anesthesia',
+    body: 'Applanation needs a drop. A drop damages the corneal surface, blurs the view and rules out repeated measurement in the same session. Rebound tonometry does not.',
+  },
+  {
+    title: 'No calibration routine',
+    body: 'There is no prism to align, no balance to zero and no daily reference check. The instrument is switched on and used.',
+  },
+  {
+    title: 'Repeatable by anyone in the clinic',
+    body: 'Because the technique is one button and a steady hand, a nurse or technician can take the reading. The ophthalmologist reads the number, not the technique.',
+  },
+];
+
+const comparison = [
+  ['What touches the eye', 'A disposable probe', 'A prism against the anaesthetised cornea'],
+  ['Anaesthetic needed', 'No', 'Yes — topical'],
+  ['Fluorescein dye', 'No', 'Yes'],
+  ['Calibration', 'None in routine use', 'Daily balance check'],
+  ['Repeat measurement', 'Any time', 'Limited by the anaesthetised surface'],
+  ['Typical setting', 'Ward, field, home, surgery', 'Slit lamp bench'],
+];
+---
+
+<Base
+  title="Rebound tonometry — how it works | PHOAND"
+  description="Why rebound tonometry replaced applanation for routine IOP measurement: no anesthetic, no dye, no calibration, and a reading in about a second."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Technology"
+      title="The measurement is mechanical. The result is immediate."
+      lead="Rebound tonometry is not a smaller version of applanation. It measures a different physical event — how fast a probe bounces back off the cornea — and that difference is why it can be used without anesthetic, without dye, and as often as you like."
+    />
+
+    <!-- three steps -->
+    <section class="shell py-16 md:py-24">
+      <ol class="grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-3">
+        {
+          steps.map((s) => (
+            <li class="bg-white p-7 md:p-9">
+              <p class="text-[11.5px] font-semibold tracking-[0.14em] text-brand">{s.n}</p>
+              <h2 class="mt-4 text-[17.5px] font-semibold leading-snug text-ink">{s.title}</h2>
+              <p class="mt-3 text-[14px] leading-relaxed text-body">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- why -->
+    <section class="border-y border-line bg-mist">
+      <div class="shell py-16 md:py-24">
+        <div class="max-w-2xl">
+          <span class="eyebrow">Why it matters</span>
+          <h2 class="mt-5 text-[clamp(1.6rem,3.2vw,2.3rem)] text-ink">Three things applanation cannot do.</h2>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {
+            reasons.map((r, i) => (
+              <div class="rounded-[14px] border border-line bg-white p-7">
+                <p class="text-[11px] font-semibold tracking-[0.12em] text-brand">0{i + 1}</p>
+                <h3 class="mt-3 text-[16.5px] font-semibold text-ink">{r.title}</h3>
+                <p class="mt-3 text-[14px] leading-relaxed text-body">{r.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- comparison -->
+    <section class="shell py-16 md:py-24">
+      <div class="grid gap-12 lg:grid-cols-[0.55fr_1fr] lg:gap-16">
+        <div>
+          <span class="eyebrow">Comparison</span>
+          <h2 class="mt-5 text-[clamp(1.5rem,3vw,2.1rem)] text-ink">Rebound vs applanation.</h2>
+          <p class="mt-4 text-[14.5px] leading-relaxed text-body">
+            Applanation is still the reference method and still has its place. The point is not that one replaces
+            the other — it is that routine IOP measurement no longer has to wait for a slit lamp and a drop.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-[14px] border border-line">
+          <table class="w-full text-left text-[13.5px]">
+            <thead>
+              <tr class="border-b border-line bg-mist text-[11px] uppercase tracking-[0.1em] text-muted">
+                <th class="px-5 py-3.5 font-semibold"></th>
+                <th class="px-5 py-3.5 font-semibold text-brand">Rebound</th>
+                <th class="px-5 py-3.5 font-semibold">Applanation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparison.map(([label, rebound, applanation]) => (
+                  <tr class="border-b border-line/70 last:border-0">
+                    <th scope="row" class="px-5 py-3.5 font-medium text-ink">{label}</th>
+                    <td class="px-5 py-3.5 text-body">{rebound}</td>
+                    <td class="px-5 py-3.5 text-muted">{applanation}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- note -->
+    <section class="border-t border-line">
+      <div class="shell py-10">
+        <p class="max-w-3xl text-[13px] leading-relaxed text-muted">
+          <span class="font-medium text-body">A note on claims.</span> Model-specific specifications — measuring range,
+          accuracy, battery life, probe compatibility — are set by the manufacturer and are supplied on request with
+          the datasheet. Nothing on this page is a substitute for the instruction manual.
+        </p>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+
+  <Footer />
+</Base>

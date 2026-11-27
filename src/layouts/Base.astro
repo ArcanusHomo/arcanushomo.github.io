@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const locale = Astro.currentLocale ?? 'en';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// hreflang: every locale points at the same path under its own prefix
+const alternates = site.languages.map((l) => ({
+  code: l.code,
+  href: new URL(l.code === 'en' ? Astro.url.pathname : `/${l.code}${Astro.url.pathname}`, Astro.site).href,
+}));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    {alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(Astro.url.pathname, Astro.site).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: site.name,
+      url: 'https://www.phoand.com',
+      email: site.email,
+      foundingDate: String(site.since),
+      description: 'Ophthalmic and veterinary medical devices, manufactured and exported from Shanghai since 2007.',
+    })} />
+  </head>
+
+  <body class="min-h-dvh bg-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-white"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

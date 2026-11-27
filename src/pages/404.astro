@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Page not found | PHOAND" description="The page you were looking for does not exist.">
+  <Header />
+
+  <main id="main" class="shell flex min-h-[62vh] flex-col items-start justify-center py-20">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">404</p>
+    <h1 class="mt-5 text-[clamp(2rem,4.4vw,3.2rem)] font-semibold text-ink">This page is not here.</h1>
+    <p class="mt-4 max-w-md text-[16px] leading-relaxed text-body">
+      The old store's links were not all carried over. Start from the catalogue, or write to us and we will find
+      what you were looking for.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="/products" class="btn btn-primary">Browse products</a>
+      <a href="/contact" class="btn btn-ghost">Contact us</a>
+    </div>
+  </main>
+
+  <Footer />
+</Base>

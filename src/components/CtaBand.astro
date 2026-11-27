@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="bg-brand-deep">
+  <div class="shell py-16 md:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">Next step</p>
+        <h2 class="mt-4 text-[clamp(1.6rem,3.2vw,2.3rem)] text-white">Tell us what you need to measure.</h2>
+        <p class="mt-4 max-w-lg text-[15.5px] leading-relaxed text-white/70">
+          Send the species, the setting and the volume you handle. We answer with a model recommendation and a
+          landed price — usually within two hours on working days.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="/contact" class="btn bg-white text-brand-deep hover:bg-white/90">Request a quote</a>
+        <a
+          href={`https://wa.me/${site.whatsapp}`}
+          class="btn border border-white/25 text-white hover:border-white/60"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

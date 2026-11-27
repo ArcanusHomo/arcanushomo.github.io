@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { products, site } from '../../data/site';
+import type { Product } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+---
+
+<Base
+  title={`${product.name} — ${product.tagline} | PHOAND`}
+  description={product.blurb}
+>
+  <Header />
+
+  <main id="main">
+    <section class="border-b border-line">
+      <div class="shell grid gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <nav class="flex items-center gap-2 text-[12.5px] text-muted" aria-label="Breadcrumb">
+            <a href="/products" class="hover:text-ink">Products</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-body">{product.name}</span>
+          </nav>
+
+          <h1 class="mt-6 text-[clamp(1.9rem,4vw,2.9rem)] font-semibold text-ink">{product.name}</h1>
+          <p class="mt-3 text-[16px] text-brand">{product.tagline}</p>
+          <p class="mt-6 max-w-xl text-[16px] leading-relaxed text-body">{product.blurb}</p>
+
+          <ul class="mt-7 flex flex-wrap gap-2">
+            {
+              product.points.map((p) => (
+                <li class="rounded-full border border-line px-3.5 py-1.5 text-[12.5px] text-body">{p}</li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="/contact" class="btn btn-primary">Request a quote</a>
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent(`Enquiry: ${product.name}`)}`}
+              class="btn btn-ghost"
+            >
+              Email us
+            </a>
+          </div>
+        </div>
+
+        <div>
+          {
+            product.image ? (
+              <div class="overflow-hidden rounded-[18px] bg-mist">
+                <img
+                  src={product.image}
+                  alt={`${product.name} — ${product.tagline}`}
+                  width="768"
+                  height="994"
+                  class="aspect-[4/5] w-full object-cover object-[50%_35%]"
+                  loading="eager"
+                />
+              </div>
+            ) : (
+              <div class="rounded-[18px] border border-line p-8">
+                <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand">At a glance</p>
+                <dl class="mt-5 divide-y divide-line">
+                  {
+                    product.applications.map((a) => (
+                      <div class="flex items-start gap-3 py-3.5">
+                        <svg viewBox="0 0 14 14" class="mt-1 h-3 w-3 shrink-0 text-brand" aria-hidden="true">
+                          <path
+                            d="M1 7.4 5 11.4 13 2.6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <dd class="text-[14px] leading-relaxed text-body">{a}</dd>
+                      </div>
+                    ))
+                  }
+                </dl>
+                <p class="mt-5 border-t border-line pt-4 text-[12.5px] leading-relaxed text-muted">
+                  Full datasheet, images and pricing on request — {site.email}
+                </p>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- detail -->
+    <section class="shell py-16 md:py-20">
+      <div class="grid gap-12 lg:grid-cols-[0.62fr_1fr] lg:gap-16">
+        <div>
+          <span class="eyebrow">Overview</span>
+        </div>
+        <div class="max-w-2xl space-y-5 text-[16px] leading-[1.75] text-body">
+          {product.detail.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- applications -->
+    <section class="border-y border-line bg-mist">
+      <div class="shell py-14 md:py-16">
+        <div class="grid gap-10 lg:grid-cols-[0.62fr_1fr] lg:gap-16">
+          <div>
+            <span class="eyebrow">Where it is used</span>
+          </div>
+          <ul class="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3">
+            {
+              product.applications.map((a, i) => (
+                <li class="bg-white p-6">
+                  <p class="text-[11px] font-semibold tracking-[0.12em] text-brand">{String(i + 1).padStart(2, '0')}</p>
+                  <p class="mt-2 text-[14.5px] leading-relaxed text-ink">{a}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- related -->
+    <section class="shell py-16 md:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-[clamp(1.35rem,2.6vw,1.8rem)] text-ink">Often quoted together</h2>
+        <a href="/products" class="text-[14px] font-medium text-brand hover:text-brand-deep">All products →</a>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-3">
+        {
+          related.map((r) => (
+            <a href={`/products/${r.slug}`} class="card group flex flex-col p-6">
+              <h3 class="text-[15.5px] font-semibold text-ink">{r.name}</h3>
+              <p class="mt-1 text-[12.5px] text-muted">{r.tagline}</p>
+              <p class="mt-3 flex-1 text-[13.5px] leading-relaxed text-body">{r.blurb}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-brand">
+                Details
+                <svg viewBox="0 0 14 14" class="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                  <path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+
+  <Footer />
+</Base>

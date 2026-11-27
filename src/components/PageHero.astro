@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="border-b border-line bg-mist">
+  <div class="shell py-16 md:py-20">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 class:list={['text-[clamp(2rem,4.2vw,3.1rem)] font-semibold text-ink', eyebrow ? 'mt-5' : '']}>
+      {title}
+    </h1>
+    {lead && <p class="mt-5 max-w-2xl text-[16.5px] leading-relaxed text-body">{lead}</p>}
+    <slot />
+  </div>
+</section>

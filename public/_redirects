@@ -1,0 +1,11 @@
+# 301 map from the old UEEshop store to this site.
+# Fill in once the old URL list is exported (Search Console → Pages, or a crawl).
+# Syntax: /old-path  /new-path  301
+#
+# Examples (kept commented out until the real list is known):
+# /collections/ophthalmic-equipment      /products           301
+# /collections/rebound-tonometer         /products#tonometry 301
+# /collections/probe-for-tonometer       /products/probes    301
+# /collections/veterinary-tonometer-65   /products#tonometry 301
+# /pages/about-us-1                      /about              301
+# /pages/contact-us-9                    /contact            301

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Privacy policy | PHOAND" description="What this website collects and what it does with it.">
+  <Header />
+
+  <main id="main">
+    <PageHero eyebrow="Legal" title="Privacy policy" lead="Short, because this site is short." />
+
+    <section class="shell py-14 md:py-20">
+      <div class="max-w-2xl space-y-8 text-[15px] leading-[1.75] text-body">
+        <div>
+          <h2 class="text-[17px] font-semibold text-ink">What this site collects</h2>
+          <p class="mt-3">
+            Nothing automatically. There is no analytics script, no advertising pixel and no cookie set by this
+            website. The enquiry form does not submit anywhere — it assembles an email in your own mail client, so
+            the only copy of what you write is the one you send.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-[17px] font-semibold text-ink">What we keep</h2>
+          <p class="mt-3">
+            If you email or message us, we keep the correspondence in order to answer it and to follow the order
+            that may result. We do not sell contact data, and we do not add enquirers to a mailing list without
+            asking.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-[17px] font-semibold text-ink">Hosting</h2>
+          <p class="mt-3">
+            The site is served as static files through a content delivery network, which processes standard request
+            logs (IP address, user agent, requested URL) for delivery and abuse prevention. Those logs are not
+            combined with anything you send us.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-[17px] font-semibold text-ink">Your requests</h2>
+          <p class="mt-3">
+            Write to <a href={`mailto:${site.email}`} class="text-brand hover:text-brand-deep">{site.email}</a> to ask
+            what we hold about you, to correct it, or to have it deleted. We answer within thirty days.
+          </p>
+        </div>
+
+        <p class="border-t border-line pt-6 text-[13px] text-muted">
+          This text is a working draft prepared for the site build. It should be reviewed against the operating
+          company's jurisdiction before the site goes live.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

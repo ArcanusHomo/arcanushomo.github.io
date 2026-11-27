@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const facts = [
+  { value: String(site.since), label: 'Trading since' },
+  { value: '2 hours', label: 'Quote turnaround' },
+  { value: '3 days', label: 'Typical dispatch' },
+  { value: '1 unit', label: 'OEM minimum' },
+];
+
+const work = [
+  {
+    title: 'We manufacture as well as distribute',
+    body: 'The FA800 is ours — designed, assembled and packed in Shanghai. The iCare range we supply as a distributor, which means we can talk about both from the same side of the table: the price of a probe and the cost of a repair.',
+  },
+  {
+    title: 'Small orders are the normal case',
+    body: 'A single unit, a single box of probes, a clinic that wants to trial before it commits. Minimum order for own-brand packaging is one piece. We would rather ship one and keep the account.',
+  },
+  {
+    title: 'The answer comes back the same day',
+    body: 'Enquiries are quoted within two hours on working days, and stock ships express — typically delivered within three days. If something is out of stock, we say so instead of taking the order.',
+  },
+];
+---
+
+<Base
+  title="About — Fuan (Shanghai) Enterprise Development | PHOAND"
+  description="Ophthalmic and veterinary medical devices since 2007. Manufacturing, distribution and OEM supply from Shanghai."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Company"
+      title="A Shanghai instrument supplier, since 2007."
+      lead="Fuan (Shanghai) Enterprise Development Co., Ltd. builds and supplies ophthalmic and veterinary equipment. Our own tonometer is the FA800; around it we carry the iCare TONOVET range, slit lamps, fundus cameras and the consumables that keep a clinic running."
+    />
+
+    <!-- facts -->
+    <section class="border-b border-line">
+      <div class="shell grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
+        {
+          facts.map((f) => (
+            <div class="px-1 py-8 md:px-8 md:py-9">
+              <p class="text-[clamp(1.35rem,2.4vw,1.75rem)] font-semibold tracking-tight text-ink">{f.value}</p>
+              <p class="mt-1.5 text-[12.5px] uppercase tracking-[0.12em] text-muted">{f.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- story -->
+    <section class="shell py-16 md:py-24">
+      <div class="grid gap-12 lg:grid-cols-[0.6fr_1fr] lg:gap-16">
+        <div>
+          <span class="eyebrow">What we do</span>
+        </div>
+        <div class="max-w-2xl space-y-8">
+          {
+            work.map((w) => (
+              <div class="border-t border-line pt-6 first:border-0 first:pt-0">
+                <h2 class="text-[18px] font-semibold text-ink">{w.title}</h2>
+                <p class="mt-3 text-[15.5px] leading-[1.75] text-body">{w.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- approach -->
+    <section class="border-y border-line bg-mist">
+      <div class="shell py-16 md:py-20">
+        <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div>
+            <span class="eyebrow">How we work</span>
+            <h2 class="mt-5 text-[clamp(1.6rem,3.2vw,2.3rem)] text-ink">Nothing exotic. Just the things that go wrong in export.</h2>
+          </div>
+          <ul class="space-y-5 text-[15px] leading-relaxed text-body">
+            <li class="flex gap-4">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+              <span><span class="font-medium text-ink">Documents before the goods.</span> CE and ISO paperwork, packing list, invoice and country-of-origin are ready before the box is sealed, not after.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+              <span><span class="font-medium text-ink">One person answers.</span> Your enquiry goes to a named sales manager, not a shared inbox. The same person follows the order to delivery.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+              <span><span class="font-medium text-ink">Service outlives the warranty.</span> Probes, batteries and spare parts stay available after the warranty window — an instrument you cannot feed is scrap.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact strip -->
+    <section class="shell py-14">
+      <div class="flex flex-col gap-6 rounded-[16px] border border-line p-8 sm:flex-row sm:items-center sm:justify-between md:p-10">
+        <div>
+          <h2 class="text-[19px] font-semibold text-ink">Talk to a person, not a form.</h2>
+          <p class="mt-2 text-[14.5px] text-body">{site.email} · {site.phone}</p>
+        </div>
+        <a href="/contact" class="btn btn-primary shrink-0">Contact us</a>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+
+  <Footer />
+</Base>
